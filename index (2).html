@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>The Egg Scammers | Official Club Website</title>
+<meta name="description" content="The Egg Scammers Chess Club. Windsor, Ontario. Strategy, standings, membership, announcements and the Olympic Liquid Reclamation Initiative.">
+<style>
+:root {
+    --background: #090909;
+    --surface: #14120e;
+    --gold: #e6c15a;
+    --gold-bright: #f3d56a;
+    --gold-light: #fff0c2;
+    --text: #f6f1e6;
+    --muted: #b7ae9e;
+    --border: rgba(230, 193, 90, 0.42);
+    --serif: Georgia, "Times New Roman", serif;
+    --sans: Arial, Helvetica, sans-serif;
+    --radius: 16px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+    background:
+        radial-gradient(900px 480px at 80% 0%, rgba(230, 193, 90, 0.08), transparent 55%),
+        var(--background);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.65;
+}
+a { text-decoration: none; color: inherit; }
+.container { width: min(1160px, calc(100% - 42px)); margin: auto; }
+.gold { color: var(--gold-bright); }
+.topline {
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--gold-bright), transparent);
+}
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(9, 9, 9, 0.94);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+}
+.nav {
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--serif);
+    font-weight: bold;
+    letter-spacing: 2px;
+    font-size: 14px;
+}
+.crest {
+    width: 42px;
+    height: 42px;
+    border: 1.5px solid var(--gold-bright);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: var(--gold-bright);
+    font-size: 22px;
+    background: #16130d;
+}
+.brand small {
+    display: block;
+    color: var(--muted);
+    font-family: var(--sans);
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+nav { display: flex; gap: 20px; font-size: 12px; font-weight: bold; color: #ddd4c4; }
+nav a:hover { color: var(--gold-light); }
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 18px;
+    border: 1.5px solid var(--gold-bright);
+    border-radius: 12px;
+    background: var(--gold-bright);
+    color: #1a1406;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 0.4px;
+    transition: 0.2s;
+}
+.button:hover { background: var(--gold-light); transform: translateY(-2px); }
+.button-outline { background: transparent; color: var(--gold-bright); }
+.hero {
+    min-height: 560px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 78% 42%, rgba(230, 193, 90, 0.16), transparent 42%),
+        linear-gradient(110deg, #090909, #12110e, #0b0a08);
+    border-bottom: 1px solid var(--border);
+}
+.hero::after {
+    content: "♛";
+    position: absolute;
+    right: 4%;
+    top: 46%;
+    transform: translateY(-50%);
+    font-size: clamp(220px, 36vw, 460px);
+    line-height: 1;
+    font-family: var(--serif);
+    color: rgba(230, 193, 90, 0.07);
+    pointer-events: none;
+}
+.hero-content { max-width: 760px; padding: 88px 0 72px; position: relative; z-index: 2; }
+.eyebrow, .kicker {
+    color: var(--gold-bright);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: bold;
+}
+h1 {
+    font-family: var(--serif);
+    font-size: clamp(52px, 8vw, 92px);
+    line-height: 0.96;
+    margin: 18px 0;
+    text-transform: uppercase;
+    letter-spacing: -2px;
+}
+h1 span { display: block; color: var(--gold-bright); }
+.hero p { max-width: 620px; color: #ddd4c6; font-size: 17px; margin-bottom: 26px; }
+.hero-buttons { display: flex; gap: 12px; flex-wrap: wrap; }
+.hero-note {
+    margin-top: 22px;
+    color: #9c9486;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-weight: bold;
+}
+.section { padding: 78px 0; }
+.section-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 28px;
+    margin-bottom: 28px;
+}
+h2 {
+    font-family: var(--serif);
+    font-size: clamp(32px, 5vw, 50px);
+    line-height: 1.08;
+    margin-top: 8px;
+}
+.section-heading p { max-width: 450px; color: var(--muted); font-size: 15px; }
+.panel, .member, .activity-card, .event, .stat {
+    background: linear-gradient(160deg, #1c1913, #100e0b);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+}
+.panel h3, .event h3, .activity-card h3, .member h3 {
+    font-family: var(--serif);
+    color: var(--gold-bright);
+}
+.panel h3 { font-size: 26px; margin-bottom: 8px; }
+.panel p, .activity-card p, .event p, .event li { color: #ddd4c6; font-size: 14.5px; }
+.tag {
+    display: inline-block;
+    border: 1.5px solid var(--border);
+    border-radius: 999px;
+    padding: 4px 10px;
+    color: var(--gold-bright);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: bold;
+    margin-bottom: 12px;
+    background: rgba(230, 193, 90, 0.06);
+}
+.two-column { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.location { display: flex; gap: 14px; align-items: flex-start; }
+.location-icon { font-size: 28px; color: var(--gold-bright); }
+.address { margin-top: 10px; color: var(--gold-light); font-weight: bold; }
+.small-note, .table-note { color: #9c9486; font-size: 13px; margin-top: 10px; }
+.member-grid, .activity-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.member { min-height: 190px; display: flex; flex-direction: column; transition: 0.2s; }
+.member:hover, .activity-card:hover { border-color: var(--gold-bright); transform: translateY(-3px); }
+.member-top { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+.member h3 { font-size: 24px; color: var(--text); }
+.username { color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
+.role {
+    font-size: 10px;
+    font-weight: bold;
+    color: #1a1406;
+    background: var(--gold-bright);
+    border-radius: 999px;
+    padding: 4px 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+.rating { margin-top: auto; padding-top: 16px; }
+.rating strong { color: var(--gold-bright); font-family: var(--serif); font-size: 30px; }
+.rating span {
+    display: block;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: bold;
+}
+.profile-link, .text-link {
+    margin-top: 8px;
+    color: var(--gold-bright);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+.profile-link:hover, .text-link:hover { color: var(--gold-light); }
+.standings-section {
+    background: #100e0b;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+.board {
+    border: 1.5px solid var(--border);
+    border-radius: 18px;
+    padding: 8px 18px;
+    margin-bottom: 16px;
+    background: #120f0b;
+}
+.rank {
+    display: grid;
+    grid-template-columns: 48px 1fr auto;
+    gap: 8px;
+    align-items: center;
+    padding: 12px 2px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    font-weight: bold;
+}
+.rank:last-child { border-bottom: 0; }
+.rank .n { color: var(--gold-bright); }
+.rank .amt { color: var(--gold-light); font-variant-numeric: tabular-nums; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
+.stat strong { display: block; color: var(--gold-bright); font-family: var(--serif); font-size: 32px; line-height: 1; }
+.stat span { color: var(--muted); font-size: 12px; font-weight: bold; text-transform: uppercase; letter-spacing: 0.06em; }
+.table-container { overflow-x: auto; border: 1.5px solid var(--border); border-radius: 16px; }
+table { width: 100%; min-width: 700px; border-collapse: collapse; font-size: 13px; background: #100e0b; }
+th, td { padding: 12px; text-align: right; border-bottom: 1px solid rgba(230, 193, 90, 0.12); }
+th:first-child, td:first-child { text-align: left; }
+thead { background: #2a220f; color: var(--gold-light); }
+tbody tr:last-child { color: var(--gold-light); font-weight: bold; }
+tbody tr:hover { background: rgba(230, 193, 90, 0.06); }
+.activity-card { min-height: 190px; display: flex; flex-direction: column; }
+.activity-icon { font-size: 26px; color: var(--gold-bright); }
+.activity-card h3 { font-size: 24px; margin: 10px 0 8px; }
+.activity-card p { margin-bottom: 14px; }
+.text-link { margin-top: auto; }
+.affairs { background: #100e0b; border-top: 1px solid var(--border); }
+.timeline { display: grid; gap: 14px; }
+.event { position: relative; }
+.event-date { color: var(--gold-bright); font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; font-weight: bold; }
+.event h3 { font-size: 24px; margin: 8px 0; color: var(--text); }
+.event ul { padding-left: 18px; }
+.attribution {
+    border-top: 1px solid var(--border);
+    padding-top: 10px;
+    margin-top: 12px;
+    font-size: 12px !important;
+    color: #9c9486 !important;
+}
+.quote-section { background: #100e0b; }
+.quote-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+.quote { font-family: var(--serif); font-size: clamp(28px, 4vw, 42px); line-height: 1.25; }
+.quote em { color: var(--gold-bright); font-style: italic; }
+.rules { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
+.rule {
+    padding: 12px;
+    border-radius: 12px;
+    border-left: 3px solid var(--gold-bright);
+    background: rgba(255, 255, 255, 0.03);
+    color: #e6dfd2;
+    font-size: 14px;
+    font-weight: bold;
+}
+.join {
+    text-align: center;
+    padding: 84px 0;
+    background: radial-gradient(ellipse at center, rgba(230, 193, 90, 0.14), transparent 62%);
+}
+.join h2 { margin: 10px auto 14px; }
+.join p { max-width: 590px; margin: 0 auto 22px; color: var(--muted); font-size: 15px; }
+footer { border-top: 1px solid var(--border); padding: 22px 0; color: #8d8679; font-size: 12px; }
+.footer-inner { display: flex; justify-content: space-between; gap: 20px; }
+footer a { color: var(--gold-bright); }
+@media (max-width: 900px) {
+    .member-grid, .activity-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 700px) {
+    nav { display: none; }
+    .section { padding: 60px 0; }
+    .section-heading, .two-column, .quote-grid, .footer-inner { display: block; }
+    .section-heading p, .quote-grid > div + div { margin-top: 14px; }
+    .two-column, .quote-grid { display: grid; grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+    .member-grid, .activity-grid, .stats, .rules { grid-template-columns: 1fr; }
+    .hero-buttons .button { width: 100%; }
+}
+</style>
+</head>
+<body>
+<div class="topline"></div>
+<header>
+<div class="container nav">
+    <a class="brand" href="#home">
+        <span class="crest">♞</span>
+        <span>THE EGG SCAMMERS<small>WINDSOR · CHESS CLUB</small></span>
+    </a>
+    <nav>
+        <a href="#about">Club</a>
+        <a href="#location">Locations</a>
+        <a href="#members">Roster</a>
+        <a href="#standings">Standings</a>
+        <a href="#affairs">Internal Affairs</a>
+    </nav>
+    <a class="button button-outline" href="https://link.chess.com/club/nviWHV" target="_blank" rel="noopener">Chess.com ↗</a>
+</div>
+</header>
+<main>
+<section class="hero" id="home">
+<div class="container">
+<div class="hero-content">
+    <div class="eyebrow">A distinguished institution of the 64 squares</div>
+    <h1>The Egg<span>Scammers.</span></h1>
+    <p>Calculated moves. Unshakable nerve. A name that raises questions. The Egg Scammers combine competitive chess, Windsor meetups, and the ongoing administrative challenge of the Olympic Liquid Reclamation Initiative.</p>
+    <div class="hero-buttons">
+        <a class="button" href="https://link.chess.com/club/nviWHV" target="_blank" rel="noopener">Enter the Club ↗</a>
+        <a class="button button-outline" href="#standings">Week #1 Standings</a>
+    </div>
+    <div class="hero-note">Strategy first · Eggs second · Allegedly</div>
+</div>
+</div>
+</section>
+
+<section class="section" id="about">
+<div class="container">
+<div class="section-heading">
+<div>
+    <div class="kicker">01 / Club Identity</div>
+    <h2>More than a name.<br><span class="gold">A reputation.</span></h2>
+</div>
+<p>The Egg Scammers Chess Club is a private, local Chess.com club operating out of Windsor, Ontario. Its club culture combines chess activity with the Olympic Liquid Reclamation Initiative and a considerable amount of internal correspondence.</p>
+</div>
+<div class="two-column">
+    <article class="panel">
+        <span class="tag">Official Banner</span>
+        <h3>Olympic Liquid Reclamation Initiative</h3>
+        <p>The club's internal portal and collection programme operate under this banner. Chess remains on the agenda, but the committee's other priorities have generated a considerable amount of correspondence.</p>
+    </article>
+    <article class="panel">
+        <span class="tag">Club Charter</span>
+        <h3>Standards, Schedules & Contributions</h3>
+        <p>Club members are expected to maintain egg-related awareness and familiarize themselves with Springy's urination and subsequent urine-consumption practices, described as a central pillar of the club's internal culture. Collection dates are recorded as fixed and non-negotiable. Breaches of the collection protocols are described as grounds for permanent removal. Financial contributions are classified as voluntary unless already collected.</p>
+    </article>
+</div>
+</div>
+</section>
+
+<section class="section" id="location">
+<div class="container">
+<div class="section-heading">
+<div>
+    <div class="kicker">02 / Club Locations</div>
+    <h2>Windsor headquarters<br><span class="gold">& Gathering Points.</span></h2>
+</div>
+<p>Official meetup locations and scheduled gatherings as recorded in the club's supplied records.</p>
+</div>
+<div class="two-column">
+    <article class="panel location">
+        <div class="location-icon">⌖</div>
+        <div>
+            <span class="tag">Primary Listed Venue</span>
+            <h3>gajnad rice</h3>
+            <p class="address">856 Smeeton Drive, Windsor, Ontario, Canada<br>N8S 3X5</p>
+            <p class="small-note">Primary club meetup location.</p>
+        </div>
+    </article>
+    <article class="panel location">
+        <div class="location-icon">♜</div>
+        <div>
+            <span class="tag">Scheduled Gathering</span>
+            <h3>August 7 · Tom Pearl's House</h3>
+            <p>The club record references a gathering at Tom Pearl's house on the next August 7. Members should consult the official club announcements to confirm arrangements and attendance.</p>
+            <p class="small-note">A separate upcoming meetup was also referenced as occurring approximately two months later. No exact date was supplied.</p>
+        </div>
+    </article>
+</div>
+</div>
+</section>
+
+<section class="section" id="members">
+<div class="container">
+<div class="section-heading">
+<div>
+    <div class="kicker">03 / Membership</div>
+    <h2>The current<br><span class="gold">known roster.</span></h2>
+</div>
+<p>Six members are listed in the supplied roster. Ratings and membership are snapshots and may change as the club grows.</p>
+</div>
+<div class="member-grid">
+    <article class="member">
+        <div class="member-top"><div><h3>Carzy CC</h3><div class="username">@greengreengreengreenblack</div></div><span class="role">Owner</span></div>
+        <div class="rating"><strong>1242</strong><span>Rating snapshot</span></div>
+        <a class="profile-link" href="https://www.chess.com/member/greengreengreengreenblack" target="_blank" rel="noopener">Chess.com Profile ↗</a>
+    </article>
+    <article class="member">
+        <div class="member-top"><div><h3>Springy</h3><div class="username">@springy10 · Spriqqa</div></div><span class="role">Coordinator</span></div>
+        <div class="rating"><strong>1011</strong><span>Rating snapshot</span></div>
+        <a class="profile-link" href="https://www.chess.com/member/springy10" target="_blank" rel="noopener">Chess.com Profile ↗</a>
+    </article>
+    <article class="member">
+        <div class="member-top"><div><h3>Tim Vonglebooty</h3><div class="username">@tim905933</div></div><span class="role">Coordinator</span></div>
+        <div class="rating"><strong>458</strong><span>Rating snapshot</span></div>
+        <a class="profile-link" href="https://www.chess.com/member/tim905933" target="_blank" rel="noopener">Chess.com Profile ↗</a>
+    </article>
+    <article class="member">
+        <div class="member-top"><div><h3>Coalfrog</h3><div class="username">@coal_frog</div></div><span class="role">Coordinator</span></div>
+        <div class="rating"><strong>419</strong><span>Rating snapshot</span></div>
+        <a class="profile-link" href="https://www.chess.com/member/coal_frog" target="_blank" rel="noopener">Chess.com Profile ↗</a>
+    </article>
+    <article class="member">
+        <div class="member-top"><div><h3>Sartaj Samra</h3><div class="username">@xzenodraaqon</div></div><span class="role">Coordinator</span></div>
+        <div class="rating"><strong>371</strong><span>Rating snapshot</span></div>
+        <a class="profile-link" href="https://www.chess.com/member/xzenodraaqon" target="_blank" rel="noopener">Chess.com Profile ↗</a>
+    </article>
+    <article class="member">
+        <div class="member-top"><div><h3>Deez Nuts</h3><div class="username">@Retro3001</div></div><span class="role">Coordinator</span></div>
+        <div class="rating"><strong>259</strong><span>Rating snapshot</span></div>
+        <a class="profile-link" href="https://www.chess.com/member/Retro3001" target="_blank" rel="noopener">Chess.com Profile ↗</a>
+    </article>
+</div>
+<p class="table-note">Roster snapshot: December 29, 2026. New members and role changes should be checked against the official Chess.com roster.</p>
+</div>
+</section>
+
+<section class="section standings-section" id="standings">
+<div class="container">
+<div class="section-heading">
+<div>
+    <div class="kicker">04 / Week #1 Ledger</div>
+    <h2>The weekly<br><span class="gold">collection standings.</span></h2>
+</div>
+<p>December 20–26, 2026. The following figures reproduce the Week #1 record supplied for the club.</p>
+</div>
+<div class="stats">
+    <div class="stat"><strong>37.2 L</strong><span>Total recorded collection</span></div>
+    <div class="stat"><strong>14.0 L</strong><span>Week leader · Carzy CC</span></div>
+    <div class="stat"><strong>6.2 L</strong><span>Coalfrog · Third place</span></div>
+</div>
+<div class="board">
+    <div class="rank"><span class="n">#1</span><span>Carzy CC</span><span class="amt">14.0 L</span></div>
+    <div class="rank"><span class="n">#2</span><span>Springy</span><span class="amt">10.1 L</span></div>
+    <div class="rank"><span class="n">#3</span><span>Coalfrog</span><span class="amt">6.2 L</span></div>
+    <div class="rank"><span class="n">#4</span><span>Sartaj Samra</span><span class="amt">6.0 L</span></div>
+    <div class="rank"><span class="n">#5</span><span>Tim Vonglebooty</span><span class="amt">0.9 L</span></div>
+</div>
+<div class="table-container">
+<table>
+<thead>
+<tr><th>Member</th><th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th><th>Total</th></tr>
+</thead>
+<tbody>
+<tr><td>Carzy CC</td><td>2.1</td><td>2.2</td><td>1.9</td><td>2.0</td><td>1.8</td><td>2.1</td><td>1.9</td><td>14.0 L</td></tr>
+<tr><td>Springy</td><td>1.5</td><td>1.4</td><td>1.6</td><td>1.3</td><td>1.5</td><td>1.4</td><td>1.4</td><td>10.1 L</td></tr>
+<tr><td>Coalfrog</td><td>0.9</td><td>1.0</td><td>0.8</td><td>0.9</td><td>0.9</td><td>0.8</td><td>0.9</td><td>6.2 L</td></tr>
+<tr><td>Sartaj Samra</td><td>0.8</td><td>0.9</td><td>0.9</td><td>0.8</td><td>0.9</td><td>0.9</td><td>0.8</td><td>6.0 L</td></tr>
+<tr><td>Tim Vonglebooty</td><td>0.1</td><td>0.2</td><td>0.1</td><td>0.1</td><td>0.2</td><td>0.1</td><td>0.1</td><td>0.9 L</td></tr>
+<tr><td>TOTAL</td><td>5.4</td><td>5.7</td><td>5.3</td><td>5.1</td><td>5.3</td><td>5.3</td><td>5.1</td><td>37.2 L</td></tr>
+</tbody>
+</table>
+</div>
+<p class="table-note">All daily figures are in litres. This is a historical Week #1 snapshot, not an automatically updated leaderboard.</p>
+</div>
+</section>
+
+<section class="section" id="activity">
+<div class="container">
+<div class="section-heading">
+<div>
+    <div class="kicker">05 / Official Club Channels</div>
+    <h2>Announcements,<br><span class="gold">forums & notes.</span></h2>
+</div>
+<p>Live club activity continues on Chess.com. The links below lead to the official club page.</p>
+</div>
+<div class="activity-grid">
+    <article class="activity-card">
+        <div class="activity-icon">✦</div>
+        <h3>Announcements</h3>
+        <p>Official notices, collection concerns, welcome news, and club-wide updates.</p>
+        <a class="text-link" href="https://www.chess.com/club/the-egg-scammers" target="_blank" rel="noopener">Read Announcements ↗</a>
+    </article>
+    <article class="activity-card">
+        <div class="activity-icon">⌁</div>
+        <h3>Forums</h3>
+        <p>Discussions involving Tim, Richard, club participation, and the ongoing collection disputes.</p>
+        <a class="text-link" href="https://www.chess.com/club/the-egg-scammers" target="_blank" rel="noopener">Open Forums ↗</a>
+    </article>
+    <article class="activity-card">
+        <div class="activity-icon">♙</div>
+        <h3>Club Notes</h3>
+        <p>Welcome messages, member notes, and operational status reports.</p>
+        <a class="text-link" href="https://www.chess.com/club/the-egg-scammers" target="_blank" rel="noopener">View Club Notes ↗</a>
+    </article>
+</div>
+</div>
+</section>
+
+<section class="section affairs" id="affairs">
+<div class="container">
+<div class="section-heading">
+<div>
+    <div class="kicker">06 / Internal Affairs Dossier</div>
+    <h2>Developments<br><span class="gold">from inside the club.</span></h2>
+</div>
+<p>A record of the club's internal discussions, announcements, suspicions, and disputes. Statements and accusations are attributed to their respective authors.</p>
+</div>
+<div class="timeline">
+    <article class="event">
+        <div class="event-date">Forum Thread · "Tim" · Approximately three days before the source snapshot</div>
+        <h3>The Tim Collection Dispute</h3>
+        <p>Springy expressed concern over Tim Vonglebooty's apparent distancing from the group. Springy suspected that Tim might be secretly disposing of his urine in the toilet rather than collecting it for club use.</p>
+        <p>Springy warned that, in the worst-case scenario, Tim's human rights might have to be revoked at the August 7 meetup at Tom Pearl's house.</p>
+        <p>The club owner expressed agreement with Springy's concerns. Springy subsequently urged the club owner not to let the group down.</p>
+        <p class="attribution">Summary of statements reported in the "Tim" forum discussion. The allegations are attributed to the members who made them.</p>
+    </article>
+    <article class="event">
+        <div class="event-date">December 27, 2026 · 11:11 PM · Official Announcement</div>
+        <h3>Urination Concerns - IMPORTANT</h3>
+        <p>Posted by the club owner account greengreengreengreenblack.</p>
+        <p>The announcement reported a noticeable drop in the club's urine supply and expressed suspicion that a member might be disposing of their urine instead of donating it.</p>
+        <p>The announcement described the behaviour as unacceptable and requested that members report anything suspicious.</p>
+    </article>
+    <article class="event">
+        <div class="event-date">Forum Thread · "Richard Quach" · Approximately three days before the source snapshot</div>
+        <h3>The Richard / "Dark World" Investigation</h3>
+        <p>Following the Tim dispute, Springy expressed feeling betrayed and reported that the club collection bin appeared to be approximately 250 mL less full.</p>
+        <p>Springy identified recent member Richard Quach, also referred to as Richard Squash or Richard Sqaush, username Retro3001 and display name Deez Nuts, as a subject of concern.</p>
+        <p>Springy accused Richard of "meddling in the dark world" and abstaining from vital group activities.</p>
+        <p>Springy also suggested that Tim might have sparked a "civil revolution" within the club.</p>
+        <p>Springy vowed to search for incriminating evidence against Richard during the two months leading up to the next meetup, stating that "traitors must be removed permanently."</p>
+        <p>Four hours before the source record, the club owner replied: "Tim has yet to comment on this matter. I am quite concerned."</p>
+        <p class="attribution">Summary of the reported forum exchange. Suspicions and allegations are attributed to their authors.</p>
+    </article>
+    <article class="event">
+        <div class="event-date">Club Notes & Welcome Logs</div>
+        <h3>Messages from the Membership</h3>
+        <ul>
+            <li>The club owner posted the welcome message "welcoen".</li>
+            <li>Coalfrog posted "hello".</li>
+            <li>Springy posted: "GIVE ME BACK MY URINE I CAN'T LET IT GO".</li>
+        </ul>
+        <p>The most recent note described in the supplied record was posted by Springy. Springy claimed to have held urine for three days before releasing seven litres alongside seven 4 cm kidney stones. The post compared the reported pain to childbirth.</p>
+        <p class="attribution">The above is a summary of the author's personal claim in the club note, not an independently verified medical account.</p>
+    </article>
+    <article class="event">
+        <div class="event-date">Official Welcome News</div>
+        <h3>Welcome to the Egg Scammers Chess Club</h3>
+        <p>The official welcome post acknowledges new member participation and reiterates the club's expectations.</p>
+        <p>These expectations include participation in club activities, maintaining egg-related standards, and adhering to the urination and urine-consumption practices described in the club's internal culture.</p>
+    </article>
+</div>
+</div>
+</section>
+
+<section class="section quote-section">
+<div class="container quote-grid">
+<div>
+    <div class="kicker">07 / The Club Code</div>
+    <div class="quote">"In the face of adversity, remain calm. In the face of a blunder, <em>call it preparation.</em>"</div>
+</div>
+<div>
+    <p style="color:#b7ae9e;font-size:15px;margin-bottom:12px;">The club's written record describes fixed collection dates, member expectations, and permanent removal for breaches of collection protocols.</p>
+    <p style="color:#b7ae9e;font-size:15px;margin-bottom:12px;">Leadership also records recurring difficulties determining whether members are genuinely present, absent, or occupying an alternative state of physical existence.</p>
+    <p style="color:#b7ae9e;font-size:15px;">Financial contributions are described as voluntary unless already collected. No further clarification is provided or expected.</p>
+    <div class="rules">
+        <div class="rule">Know the opening.</div>
+        <div class="rule">Know the roster.</div>
+        <div class="rule">Read the announcements.</div>
+        <div class="rule">Do not underestimate the committee.</div>
+    </div>
+</div>
+</div>
+</section>
+
+<section class="join" id="join">
+<div class="container">
+    <div class="kicker">08 / Your Move</div>
+    <h2>The board is set.<br><span class="gold">Your seat is waiting.</span></h2>
+    <p>Visit The Egg Scammers on Chess.com to see the live member directory, current announcements, forum threads, and future standings. We'll bring the opening theory. You bring the eggs. (Please do not actually bring eggs.)</p>
+    <a class="button" href="https://link.chess.com/club/nviWHV" target="_blank" rel="noopener">Join The Egg Scammers ↗</a>
+</div>
+</section>
+</main>
+<footer>
+<div class="container footer-inner">
+    <div>© <span id="year"></span> THE EGG SCAMMERS. ALL RIGHTS RESERVED, PROBABLY.</div>
+    <div><span class="gold">♞</span> Independent club website · <a href="https://link.chess.com/club/nviWHV" target="_blank" rel="noopener">Official Chess.com Page ↗</a></div>
+</div>
+</footer>
+<script>
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
